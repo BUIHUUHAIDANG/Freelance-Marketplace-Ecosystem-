@@ -13,11 +13,11 @@ var CONFIG *model.Config
 func SetConfig() {
 	err := godotenv.Load(".env")
 	if err != nil {
-		log.Fatal("Can not load file .env")
+		log.Println("Can not load file .env. Using environment variables")
 	}
 	CONFIG = &model.Config{}
 	CONFIG.Port = os.Getenv("PORT")
 	if CONFIG.Port == "" {
-		log.Fatal("PORT is required")
+		log.Println("PORT is required")
 	}
 }
