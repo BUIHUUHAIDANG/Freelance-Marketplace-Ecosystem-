@@ -125,3 +125,10 @@ type ApplyJobRequest struct {
 	PaymentAmount     float64 `json:"payment_amount" binding:"required"`
 	FreelancerComment *string `json:"freelancer_comment"`
 }
+
+type CompanyRespond struct {
+	CompanyID int64 `json:"id"`
+	CompanyLocation string `json:"company_location"`
+	CompanyName string `json:"company_name"`
+}
+

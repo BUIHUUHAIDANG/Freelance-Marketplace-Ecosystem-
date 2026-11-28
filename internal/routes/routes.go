@@ -22,6 +22,7 @@ func RegisterRoutes(router *gin.Engine, db *sql.DB) {
 	router.GET("/health", HealthHandler)
 	router.POST("/auth/login", controller.LoginHandler(db))
 	router.POST("/auth/register", controller.RegisterHandler(db))
+	router.GET("/companies",controller.ListAllCompany(db))
 	swagger.RegisterRoutes(router)
 	UserRoutes(router, db)
 	JobRoute(router, db)
