@@ -13,7 +13,7 @@ var DB *sql.DB
 func ConnectWithDataBase() {
 	err := godotenv.Load(".env")
 	if err != nil {
-		log.Println("Can not load file .env Using variables")
+		log.Println("Can not load file .env or Using variables")
 	}
 	dsn := os.Getenv("MYSQL_DSN")
 	if dsn == "" {
