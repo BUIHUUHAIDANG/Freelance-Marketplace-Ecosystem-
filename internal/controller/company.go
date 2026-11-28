@@ -29,10 +29,8 @@ func ListAllCompany(db *sql.DB) gin.HandlerFunc {
 			return
 		}
 		}
-		ctx.JSON(201,gin.H{
-			"data" : ListCompany,
+		ctx.JSON(201,model.ListCompanies{
+			Data: ListCompany,
 		})
-		
-
 	}
 }

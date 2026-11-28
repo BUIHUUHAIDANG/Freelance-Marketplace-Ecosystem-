@@ -132,3 +132,6 @@ type CompanyRespond struct {
 	CompanyName string `json:"company_name"`
 }
 
+type ListCompanies struct {
+	Data []CompanyRespond `json:"data"`
+}
