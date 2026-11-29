@@ -1,131 +1,453 @@
-# Freelance-Marketplace-Ecosystem-
+# Freelance Marketplace Ecosystem (Mini-Upwork)
 
-The Scenario: Connecting clients with freelancers, posting jobs, managing project milestones, contracts, and payment releases. DB Challenge: Handling multi-party transactions, milestone tracking, and user-rating aggregation tables.
+An API platform that connects companies and hiring managers with freelancers. The system models user accounts, freelancer and hiring-manager profiles, companies, jobs, skills, applications, and role-based access.
 
+## 1. Project Information
 
-Database Project Report Template
-Due Date: [Insert Date - Week ….]
-Project ID & Title: Freelance Marketplace Ecosystem (Mini-Upwork)
-A. Project Identity
-Team Name: chậm mà chắc
-Team Members: Bùi Hữu Hải Đăng (n24dece058@student.ptithcm.edu.vn)
-Vũ Anh Khoa (n24dece078@student.ptithcm.edu.vn)
-Lê Trần Hoàng Minh (n24dece082@student.ptithcm.edu.vn)
-Project Title: [A descriptive title for your specific implementation]
+| Item              | Information                                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Project title     | Freelance Marketplace Ecosystem (Mini-Upwork)                                                                      |
+| Team name         | **chậm mà chắc**                                                                                          |
+| Course            | **Databases (INT1313_CLC)**                                                                                  |
+| Class             | **E24CQCE02-N**                                                                                              |
+| Source repository | [BUIHUUHAIDANG/Freelance-Marketplace-Ecosystem-](https://github.com/BUIHUUHAIDANG/Freelance-Marketplace-Ecosystem-) |
 
-B. Report structure
+### Team Members
 
-1. Introduction & Project Scope (Adapted from ISO/IEC/IEEE 29148)
-   1.1 System Objective
-   1.2 Business Rules & Constraints
-2. Database Design (ISO/IEC 19505 / IE Standards)
-   2.1 Conceptual Model (ER/EER Diagram)
-   2.2 Logical Schema Mapping
-   2.3 Normalization Verification (Formal proofs for 1NF -> 3NF/BCNF)
-3. Data Dictionary (Adapted from ISO/IEC 11179)
-   [Tables and attribute metadata]
-4. Database Implementation (SQL Style Guide Compliant)
-   4.1 DDL Script (Tables, Views, Indexes, Triggers)
-   4.2 Advanced Queries & Performance Test Cases
-5. Verification & Security
-   5.1 Test cases showing constraints prevent bad data insertion
-   5.2 Role-Based Access Control (RBAC) definition (GRANT/REVOKE statements)
+| Full name             | Student ID | Student email                     |
+| --------------------- | ---------- | --------------------------------- |
+| Bùi Hữu Hải Đăng | n24dece058 | n24dece058@student.ptithcm.edu.vn |
+| Vũ Anh Khoa          | n24dece078 | n24dece078@student.ptithcm.edu.vn |
+| Lê Trần Hoàng Minh | n24dece082 | n24dece082@student.ptithcm.edu.vn |
 
-## Go + Gin REST API (MySQL)
+## 2. Objectives and Scope
 
-The API uses the `freelance_platform` database created by [`scripts/database.sql`](./scripts/database.sql). It provides CRUD for job posts.
+The system provides:
 
-### Run
+- User registration, login, and JWT authentication.
+- Account, freelancer, and hiring-manager profile management.
+- Association of hiring managers with companies.
+- Job creation, listing, editing, and deletion.
+- Freelancer applications and proposals.
+- Hiring-manager, freelancer, and administrator authorization.
+- Public company and job browsing.
 
-1. Install/import `scripts/database.sql` into MySQL.
-2. Set `MYSQL_DSN` to a MySQL DSN in `.env` (the file is gitignored) or in your environment. The app loads `.env` automatically; `parseTime=true` is required for timestamps:
+The detailed project report is [`docs/Freelance Marketplace Ecosystem Report.pdf`](<./docs/Freelance%20Marketplace%20Ecosystem%20Report.pdf>). It covers project requirements, conceptual design, relational mapping, normalization, the data dictionary, SQL scripts, advanced queries, testing, and access control.
 
-   ```bash
-   MYSQL_DSN='your_user:your_password@tcp(127.0.0.1:3306)/freelance_platform?parseTime=true&charset=utf8mb4'
-   ```
+## 3. Technology Stack
 
-   Also configure `SECRET_KEY` and `TOKEN_LIFESPAN` in `.env` or the environment. `SECRET_KEY` is required to sign and verify JWTs; use a long, random value and do not commit it. `TOKEN_LIFESPAN` is the token lifetime in hours and must be a positive integer.
+- **Language:** Go
+- **Web framework:** Gin
+- **Database:** MySQL 8
+- **Authentication:** JWT HS256
+- **Password hashing:** bcrypt
+- **API documentation:** Swagger/OpenAPI with Swaggo
+- **Deployment:** Docker and Docker Compose
+- **Testing:** Go tests for controllers, middleware, and routes
 
-3. Set a port and start the server:
+## 4. Repository Structure
 
-   ```bash
-   export PORT=8085
-   export SECRET_KEY='your-long-random-secret'
-   export TOKEN_LIFESPAN=24
-   export ADMIN_USER_IDS=1,5
-   go run ./cmd/server
-   ```
+| Path                                                                                                            | Description                                        |
+| --------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| [`cmd/server/`](./cmd/server/)                                                                                 | HTTP server entry point                            |
+| [`internal/config/`](./internal/config/)                                                                       | Environment variables and MySQL connection         |
+| [`internal/controller/`](./internal/controller/)                                                               | Authentication, user, company, and job handlers    |
+| [`internal/middleware/`](./internal/middleware/)                                                               | JWT, CORS, and role authorization                  |
+| [`internal/model/`](./internal/model/)                                                                         | Request and response models                        |
+| [`internal/routes/`](./internal/routes/)                                                                       | HTTP route registration                            |
+| [`internal/utils/`](./internal/utils/)                                                                         | JWT creation and validation                        |
+| [`internal/swagger/`](./internal/swagger/)                                                                     | Swagger configuration and generated documentation  |
+| [`scripts/database.sql`](./scripts/database.sql)                                                               | DDL for the `freelance_platform` schema          |
+| [`scripts/backup.sql`](./scripts/backup.sql)                                                                   | Sample MySQL dataset/dump for `freelancermarket` |
+| [`scripts/definers.sql`](./scripts/definers.sql)                                                               | Example MySQL user grants                          |
+| [`docs/Freelance Marketplace Ecosystem Report.pdf`](<./docs/Freelance%20Marketplace%20Ecosystem%20Report.pdf>) | Detailed project report                            |
+| [`docs/*.drawio.png`](./docs/)                                                                                 | Conceptual, relational, and system diagrams        |
 
-   The API listens on `http://localhost:8085`. Login returns a `token` field. Send it to protected endpoints as `Authorization: Bearer <token>`. `ADMIN_USER_IDS` is an optional comma-separated allowlist of `user_account.id` values with admin override permissions.
+## 5. Database Design
 
-   User profile endpoints operate on the authenticated account; the account ID is read from the JWT, not from the URL:
+The database is organized into the following areas:
 
-   - `GET /user/me`
-   - `PUT /user/me`
-   - `DELETE /user/me`
-   - `GET /user/me/freelancer`
-   - `GET /user/me/hirer`
+- Accounts and profiles: `user_account`, `freelancer`, `hire_manager`, `company`.
+- Catalogs: `complexity`, `expected_duration`, `payment_type`, `skill`, `status_catalog`.
+- Jobs: `job`, `job_skill_required`, `proposal`.
+- Freelancer qualifications: `has_skill`, `certification`, `portfolio`, `experience`, `education`.
 
-### Reading the Job CRUD code
+Design diagrams:
 
-Follow one request through these folders:
+- [Conceptual diagram](./docs/conceptual_freelance_market2.0.drawio.png)
+- [Relational schema diagram](./docs/relational_schema_diagram2.0.drawio.png)
+- [System diagram](./docs/FreelanceMarket4.0.drawio.png)
 
-1. [`internal/model/model.go`](./internal/model/model.go) defines the Job fields used in JSON and SQL.
-2. [`internal/routes/routes.go`](./internal/routes/routes.go) maps HTTP methods and URLs to controller functions.
-3. [`internal/controller/jobController.go`](./internal/controller/jobController.go) validates input and runs SQL queries against the `job` table.
+## 6. Prerequisites
 
-Hire Managers can create jobs and edit/delete only jobs owned by their profile. Freelancers can submit applications. Users in `ADMIN_USER_IDS` can manage any job. `GET /job` and `GET /job/:jobid` remain public.
+Choose either Docker Compose or a local installation.
 
-The job routes are `POST /job`, `PUT /job/:jobid`, and `DELETE /job/:jobid`. Create and update accept the job reference IDs and an optional `required_skill_ids` array. The main skill is automatically included in the job's required skills. `POST /job/:jobid/apply` accepts `payment_type_id`, `payment_amount`, and an optional `freelancer_comment`; it creates a proposal with `Pending` status. Ensure `status_catalog` contains a row whose `status_name` is `Pending`.
+### Docker Compose
 
-| Operation | Request | Repository action |
-|---|---|---|
-| Create | `POST /job` | Insert job and required skills |
-| Update | `PUT /job/:jobid` | Replace job fields and required skills |
-| Delete | `DELETE /job/:jobid` | Delete job |
+- Docker Engine
+- Docker Compose
 
-### Endpoints
+### Local Installation
 
-All responses use JSON. IDs in the request body must reference existing rows in the database.
+- Go 1.26 or later
+- MySQL 8 or later
+- Git
+- A MySQL client or database management tool
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/v1/health` | Check API and database connectivity |
-| GET | `/job` | Browse jobs with `page` and `limit` query parameters |
-| GET | `/job/:jobid` | Get a job |
-| POST | `/job` | Create a job |
-| PUT | `/job/:jobid` | Replace a job |
-| DELETE | `/job/:jobid` | Delete a job |
-| POST | `/job/:jobid/apply` | Apply to a job as a freelancer |
+## 7. Installation
 
-Job request example:
+### 7.1. Clone the Repository
 
-```json
-{
-  "hire_manager_id": 1,
-  "duration_id": 1,
-  "complexity_id": 1,
-  "description": "Build a responsive landing page",
-  "main_skill_id": 1,
-  "payment_type_id": 1,
-  "payment_amount": 500,
-  "title": "Frontend developer needed",
-  "required_skill_ids": [1, 2, 3]
-}
+```bash
+git clone https://github.com/BUIHUUHAIDANG/Freelance-Marketplace-Ecosystem-.git
+cd Freelance-Marketplace-Ecosystem-
 ```
 
-Application request example:
+### 7.2. Configure Environment Variables
 
-```json
-{
-  "payment_type_id": 1,
-  "payment_amount": 500,
-  "freelancer_comment": "I have experience delivering similar projects."
-}
+Copy the example environment file:
+
+```bash
+cp .env.example .env
 ```
 
-Import [`docs/postman_collection.json`](./docs/postman_collection.json) into Postman to try the endpoints. Before creating a job, update the sample IDs to records that exist in your database. The collection saves the created job ID for the subsequent get/update/delete requests. Successful creates return `201` with the new `job_id`; reads, updates, and deletes return `200`. Invalid input returns `400` and missing records return `404`.
+Example configuration:
 
-### Swagger documentation
+```dotenv
+PORT=8085
+MYSQL_HOST_PORT=3307
+DB_ROOT_PASSWORD=freelance_dev_password
+SECRET_KEY=replace-with-your-local-secret
+TOKEN_LIFESPAN=24
+ADMIN_USER_IDS=
+```
 
-Swagger documentation is generated from Swaggo annotations in the API code. Run `go run github.com/swaggo/swag/cmd/swag@v1.16.6 init -g cmd/server/main.go -o internal/swagger/docs --parseInternal --parseDependency` after changing annotations, then start the server and open `http://localhost:8085/swagger/index.html`. The page documents and lets you try the currently registered endpoints (`/health`, `/auth/register`, and `/auth/login`), and protected endpoints show an Authorize button for the `Authorization: Bearer <token>` header.
+| Variable             | Required    | Description                                              |
+| -------------------- | ----------- | -------------------------------------------------------- |
+| `PORT`             | Yes         | HTTP API port                                            |
+| `MYSQL_DSN`        | Local only  | MySQL connection string                                  |
+| `MYSQL_HOST_PORT`  | Docker only | MySQL host port; defaults to `3307`                    |
+| `DB_ROOT_PASSWORD` | Docker only | MySQL root password for the container                    |
+| `SECRET_KEY`       | Yes         | Secret used to sign and validate JWTs                    |
+| `TOKEN_LIFESPAN`   | Yes         | JWT lifetime in hours                                    |
+| `ADMIN_USER_IDS`   | No          | Comma-separated administrator `user_account.id` values |
+
+Never commit `.env` or production credentials.
+
+### 7.3. Option A: Run with Docker Compose
+
+Create `.env` from `.env.example`, then start the services:
+
+```bash
+docker compose up --build
+```
+
+Docker Compose creates a `freelancermarket` MySQL database, loads `scripts/definers.sql` and `scripts/backup.sql`, exposes MySQL on host port `3307`, and exposes the API on port `8085`.
+
+Check the API:
+
+```bash
+curl http://localhost:8085/health
+```
+
+Stop the services:
+
+```bash
+docker compose down
+```
+
+Stop the services and delete the database volume:
+
+```bash
+docker compose down -v
+docker compose up --build
+```
+
+### 7.4. Option B: Run MySQL and Go Locally
+
+Create the database and tables:
+
+```bash
+mysql -u root -p < scripts/database.sql
+```
+
+This creates the `freelance_platform` database. Add `MYSQL_DSN` to `.env`:
+
+```dotenv
+PORT=8085
+MYSQL_DSN=root:your_password@tcp(127.0.0.1:3306)/freelance_platform?parseTime=true&charset=utf8mb4
+SECRET_KEY=replace-with-a-long-random-secret
+TOKEN_LIFESPAN=24
+ADMIN_USER_IDS=
+```
+
+Generate a strong secret:
+
+```bash
+openssl rand -hex 32
+```
+
+Download dependencies and start the API:
+
+```bash
+go mod download
+go run ./cmd/server
+```
+
+Initialize the minimum catalog data before creating jobs:
+
+```sql
+USE freelance_platform;
+
+INSERT IGNORE INTO complexity (complexity_type) VALUES ('Intermediate');
+INSERT IGNORE INTO expected_duration (duration_text) VALUES ('1 month');
+INSERT IGNORE INTO payment_type (type_name) VALUES ('Fixed price');
+INSERT IGNORE INTO skill (skill_name) VALUES ('Web Development');
+INSERT IGNORE INTO status_catalog (status_name) VALUES ('Pending');
+```
+
+Minimum catalog initialization means inserting the reference values required by job and proposal records. The `id` values in API requests must match existing database records.
+
+## 8. Running and Testing
+
+Run all tests:
+
+```bash
+go test ./...
+```
+
+Run tests for a specific package:
+
+```bash
+go test ./internal/controller
+go test ./internal/middleware
+go test ./internal/routes
+```
+
+Check server health:
+
+```bash
+curl http://localhost:8085/health
+```
+
+Expected response:
+
+```json
+{"message":"Server is running"}
+```
+
+## 9. API Operation
+
+### 9.1. Authentication
+
+| Method | Endpoint           | Access | Purpose                        |
+| ------ | ------------------ | ------ | ------------------------------ |
+| POST   | `/auth/register` | Public | Create an account              |
+| POST   | `/auth/login`    | Public | Authenticate and receive a JWT |
+| GET    | `/health`        | Public | Check server status            |
+| GET    | `/companies`     | Public | List companies                 |
+
+Registration:
+
+```bash
+curl -X POST http://localhost:8085/auth/register \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "email":"freelancer@example.com",
+    "password_hash":"change-this-password",
+    "first_name":"Alex",
+    "last_name":"Freelancer"
+  }'
+```
+
+Login:
+
+```bash
+curl -X POST http://localhost:8085/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "email":"freelancer@example.com",
+    "password_hash":"change-this-password"
+  }'
+```
+
+The login response contains:
+
+```json
+{"token":"Bearer <JWT>"}
+```
+
+Send the complete token in protected requests:
+
+```http
+Authorization: Bearer <JWT>
+```
+
+### 9.2. User Profiles
+
+These endpoints require JWT authentication. The user ID is read from the token.
+
+| Method | Endpoint                         | Purpose                         |
+| ------ | -------------------------------- | ------------------------------- |
+| GET    | `/user/me`                     | View account profile            |
+| PUT    | `/user/me`                     | Update name                     |
+| DELETE | `/user/me`                     | Delete account                  |
+| POST   | `/user/me/register_freelancer` | Create a freelancer profile     |
+| POST   | `/user/me/register_hirer`      | Create a hiring-manager profile |
+| GET    | `/user/me/freelancer`          | View freelancer profile         |
+| GET    | `/user/me/hirer`               | View hiring-manager profile     |
+
+Example:
+
+```bash
+curl http://localhost:8085/user/me \
+  -H 'Authorization: Bearer <JWT>'
+
+curl -X POST http://localhost:8085/user/me/register_freelancer \
+  -H 'Authorization: Bearer <JWT>' \
+  -H 'Content-Type: application/json' \
+  -d '{"location":"Ho Chi Minh City","overview":"Backend developer"}'
+```
+
+### 9.3. Jobs and Applications
+
+| Method | Endpoint                 | Access                         | Purpose           |
+| ------ | ------------------------ | ------------------------------ | ----------------- |
+| GET    | `/job?page=1&limit=10` | Public                         | List jobs         |
+| GET    | `/job/:jobid`          | Public                         | View a job        |
+| POST   | `/job`                 | Hiring manager or admin        | Create a job      |
+| PUT    | `/job/:jobid`          | Job owner or admin             | Update a job      |
+| DELETE | `/job/:jobid`          | Job owner or admin             | Delete a job      |
+| POST   | `/job/:jobid/apply`    | Freelancer or applicable admin | Submit a proposal |
+
+Create a job:
+
+```bash
+curl -X POST http://localhost:8085/job \
+  -H 'Authorization: Bearer <JWT>' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "hire_manager_id":1,
+    "duration_id":1,
+    "complexity_id":1,
+    "description":"Build a responsive landing page",
+    "main_skill_id":1,
+    "payment_type_id":1,
+    "payment_amount":500,
+    "title":"Frontend developer needed",
+    "required_skill_ids":[1,2,3]
+  }'
+```
+
+Apply for a job:
+
+```bash
+curl -X POST http://localhost:8085/job/1/apply \
+  -H 'Authorization: Bearer <JWT>' \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "payment_type_id":1,
+    "payment_amount":500,
+    "freelancer_comment":"I have experience delivering similar projects."
+  }'
+```
+
+## 10. Swagger
+
+After starting the server, open:
+
+- Swagger UI: [http://localhost:8085/swagger/index.html](http://localhost:8085/swagger/index.html)
+- Swagger JSON: [http://localhost:8085/swagger/doc.json](http://localhost:8085/swagger/doc.json)
+
+Select **Authorize**, then enter:
+
+```text
+Bearer <JWT>
+```
+
+Regenerate Swagger documentation after changing annotations:
+
+```bash
+go run github.com/swaggo/swag/cmd/swag@v1.16.6 init \
+  -g cmd/server/main.go \
+  -o internal/swagger/docs \
+  --parseInternal \
+  --parseDependency
+```
+
+## 11. Build and Deployment
+
+### 11.1. Build a Binary
+
+```bash
+go build -o bin/freelance-market ./cmd/server
+```
+
+Run it:
+
+```bash
+./bin/freelance-market
+```
+
+The server loads `.env` from its working directory. Alternatively, provide `MYSQL_DSN`, `SECRET_KEY`, `TOKEN_LIFESPAN`, and `PORT` as operating-system environment variables.
+
+### 11.2. Docker Deployment
+
+```bash
+docker compose up -d --build
+docker compose ps
+docker compose logs -f api
+docker compose logs -f db
+```
+
+## 12. Backup and Restore
+
+Create a local MySQL backup:
+
+```bash
+mysqldump -u root -p --databases freelance_platform > backup.sql
+```
+
+Restore it:
+
+```bash
+mysql -u root -p < backup.sql
+```
+
+For Docker:
+
+```bash
+docker compose exec db mysqldump -u root -p freelancermarket > backup.sql
+```
+
+The repository's [`scripts/backup.sql`](./scripts/backup.sql) is a sample dataset/dump and should not replace a managed production backup process.
+
+## 13. Documentation and Data
+
+- [Detailed project report](<./docs/Freelance%20Marketplace%20Ecosystem%20Report.pdf>)
+- [Database schema](./scripts/database.sql)
+- [Sample database dataset/dump](./scripts/backup.sql)
+- [Conceptual diagram](./docs/conceptual_freelance_market2.0.drawio.png)
+- [Relational schema diagram](./docs/relational_schema_diagram2.0.drawio.png)
+- [System diagram](./docs/FreelanceMarket4.0.drawio.png)
+
+## 14. Troubleshooting
+
+### Cannot connect to MySQL
+
+- Confirm MySQL is running.
+- Verify the database name in `MYSQL_DSN`.
+- Verify username, password, and access rights.
+- For Docker, run `docker compose ps` and `docker compose logs db`.
+
+### `SECRET_KEY is required`
+
+Set `SECRET_KEY` in `.env` or as an operating-system environment variable, then restart the server.
+
+### `TOKEN_LIFESPAN must be a positive number`
+
+Set `TOKEN_LIFESPAN` to a positive integer, such as `24`.
+
+### `ADMIN_USER_IDS must be a comma-separated list`
+
+Use positive integer user IDs separated by commas, for example `1,5,12`. Leave it empty if no configured administrators are needed.
