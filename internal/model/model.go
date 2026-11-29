@@ -135,3 +135,8 @@ type CompanyRespond struct {
 type ListCompanies struct {
 	Data []CompanyRespond `json:"data"`
 }
+
+type SkillRespond struct {
+	SkillId int64 `json:"id"`
+	SkillName string `json:"skill_name"`
+}
