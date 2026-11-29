@@ -8,8 +8,6 @@ definitions:
         type: string
       duration_id:
         type: integer
-      hire_manager_id:
-        type: integer
       main_skill_id:
         type: integer
       payment_amount:
@@ -25,7 +23,6 @@ definitions:
     required:
     - complexity_id
     - duration_id
-    - hire_manager_id
     - main_skill_id
     - payment_type_id
     - title
@@ -41,6 +38,15 @@ definitions:
     required:
     - payment_amount
     - payment_type_id
+    type: object
+  github_com_BUIHUUHAIDANG_freelance_market_internal_model.CompanyRespond:
+    properties:
+      company_location:
+        type: string
+      company_name:
+        type: string
+      id:
+        type: integer
     type: object
   github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail:
     properties:
@@ -134,6 +140,13 @@ definitions:
       data:
         $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Job'
     type: object
+  github_com_BUIHUUHAIDANG_freelance_market_internal_model.ListCompanies:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.CompanyRespond'
+        type: array
+    type: object
   github_com_BUIHUUHAIDANG_freelance_market_internal_model.OtherSkill:
     properties:
       other_skill:
@@ -169,6 +182,50 @@ definitions:
     properties:
       token:
         type: string
+    type: object
+  github_com_BUIHUUHAIDANG_freelance_market_internal_model.SkillListRespond:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.SkillRespond'
+        type: array
+    type: object
+  github_com_BUIHUUHAIDANG_freelance_market_internal_model.SkillRespond:
+    properties:
+      id:
+        type: integer
+      skill_name:
+        type: string
+    type: object
+  github_com_BUIHUUHAIDANG_freelance_market_internal_model.UpdateJobRequest:
+    properties:
+      complexity_id:
+        type: integer
+      description:
+        type: string
+      duration_id:
+        type: integer
+      id:
+        type: integer
+      main_skill_id:
+        type: integer
+      payment_amount:
+        type: number
+      payment_type_id:
+        type: integer
+      required_skill_ids:
+        items:
+          type: integer
+        type: array
+      title:
+        type: string
+    required:
+    - complexity_id
+    - duration_id
+    - id
+    - main_skill_id
+    - payment_type_id
+    - title
     type: object
   github_com_BUIHUUHAIDANG_freelance_market_internal_model.UpdateUserProfileRequest:
     properties:
@@ -279,6 +336,23 @@ paths:
       summary: Register a user account
       tags:
       - auth
+  /companies:
+    get:
+      description: Returns all companies and their locations.
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.ListCompanies'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail'
+      summary: List companies
+      tags:
+      - companies
   /health:
     get:
       produces:
@@ -346,6 +420,10 @@ paths:
           description: Bad Request
           schema:
             $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail'
         "403":
           description: Forbidden
           schema:
@@ -380,6 +458,10 @@ paths:
             type: object
         "400":
           description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail'
+        "401":
+          description: Unauthorized
           schema:
             $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail'
         "403":
@@ -445,7 +527,7 @@ paths:
         name: request
         required: true
         schema:
-          $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.AddJobRequest'
+          $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.UpdateJobRequest'
       produces:
       - application/json
       responses:
@@ -456,6 +538,10 @@ paths:
             type: object
         "400":
           description: Bad Request
+          schema:
+            $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail'
+        "401":
+          description: Unauthorized
           schema:
             $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail'
         "403":
@@ -506,6 +592,10 @@ paths:
           description: Bad Request
           schema:
             $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail'
         "403":
           description: Forbidden
           schema:
@@ -527,6 +617,23 @@ paths:
       summary: Apply for a job
       tags:
       - jobs
+  /skills:
+    get:
+      description: Returns all available skills.
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.SkillListRespond'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail'
+      summary: List skills
+      tags:
+      - skills
   /user/me:
     delete:
       produces:

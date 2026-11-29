@@ -228,12 +228,14 @@ func GetJobById(db *sql.DB) gin.HandlerFunc {
 // @Security BearerAuth
 // @Success 201 {object} map[string]interface{}
 // @Failure 400 {object} model.Fail
+// @Failure 401 {object} model.Fail
 // @Failure 403 {object} model.Fail
 // @Failure 500 {object} model.Fail
 // @Router /job [post]
 func AddJob(db *sql.DB) gin.HandlerFunc {
 	return func(ctx *gin.Context) {
 		var input model.AddJobRequest
+		var hireManagerID int64
 		if err := ctx.ShouldBindJSON(&input); err != nil {
 			ctx.JSON(http.StatusBadRequest, model.Fail{Error: err.Error()})
 			return
@@ -243,12 +245,9 @@ func AddJob(db *sql.DB) gin.HandlerFunc {
 			return
 		}
 		if !isAdminRequest(ctx) {
-			hireManagerID, ok := getAuthenticatedHireManagerID(ctx, db)
+			ManagerID, ok := getAuthenticatedHireManagerID(ctx, db)
+			hireManagerID = ManagerID
 			if !ok {
-				return
-			}
-			if input.HireManagerID != hireManagerID {
-				ctx.JSON(http.StatusForbidden, model.Fail{Error: "You can only create jobs for your own hire manager profile"})
 				return
 			}
 		}
@@ -265,7 +264,7 @@ func AddJob(db *sql.DB) gin.HandlerFunc {
 				(hire_manager_id, duration_id, complexity_id, description,
 				 main_skill_id, payment_type_id, payment_amount, title)
 			VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-			input.HireManagerID, input.DurationID, input.ComplexityID, input.Description,
+			hireManagerID, input.DurationID, input.ComplexityID, input.Description,
 			input.MainSkillID, input.PaymentTypeID, input.PaymentAmount, strings.TrimSpace(input.Title))
 		if err != nil {
 			writeJobMutationError(ctx, err)
@@ -299,10 +298,11 @@ func AddJob(db *sql.DB) gin.HandlerFunc {
 // @Accept json
 // @Produce json
 // @Param jobid path int true "Job ID"
-// @Param request body model.AddJobRequest true "Updated job details"
+// @Param request body model.UpdateJobRequest true "Updated job details"
 // @Security BearerAuth
 // @Success 200 {object} map[string]interface{}
 // @Failure 400 {object} model.Fail
+// @Failure 401 {object} model.Fail
 // @Failure 403 {object} model.Fail
 // @Failure 404 {object} model.Fail
 // @Failure 500 {object} model.Fail
@@ -313,12 +313,12 @@ func UpdateJobById(db *sql.DB) gin.HandlerFunc {
 		if !ok {
 			return
 		}
-		var input model.AddJobRequest
+		var input model.UpdateJobRequest
 		if err := ctx.ShouldBindJSON(&input); err != nil {
 			ctx.JSON(http.StatusBadRequest, model.Fail{Error: err.Error()})
 			return
 		}
-		if err := validateAddJobRequest(input); err != nil {
+		if err := validateUpdateJobRequest(input); err != nil {
 			ctx.JSON(http.StatusBadRequest, model.Fail{Error: err.Error()})
 			return
 		}
@@ -368,7 +368,7 @@ func UpdateJobById(db *sql.DB) gin.HandlerFunc {
 			}
 		}
 
-		if err := replaceJobSkills(ctx, tx, jobID, input); err != nil {
+		if err := replaceUpdateJobSkills(ctx, tx, jobID, input); err != nil {
 			writeJobMutationError(ctx, err)
 			return
 		}
@@ -393,6 +393,7 @@ func UpdateJobById(db *sql.DB) gin.HandlerFunc {
 // @Security BearerAuth
 // @Success 200 {object} map[string]string
 // @Failure 400 {object} model.Fail
+// @Failure 401 {object} model.Fail
 // @Failure 403 {object} model.Fail
 // @Failure 404 {object} model.Fail
 // @Failure 409 {object} model.Fail
@@ -436,6 +437,7 @@ func DeleteJobById(db *sql.DB) gin.HandlerFunc {
 // @Security BearerAuth
 // @Success 201 {object} map[string]interface{}
 // @Failure 400 {object} model.Fail
+// @Failure 401 {object} model.Fail
 // @Failure 403 {object} model.Fail
 // @Failure 404 {object} model.Fail
 // @Failure 409 {object} model.Fail
@@ -557,6 +559,25 @@ func parseJobID(ctx *gin.Context) (int64, bool) {
 }
 
 func validateAddJobRequest(input model.AddJobRequest) error {
+	if input.DurationID < 1 || input.ComplexityID < 1 ||
+		input.MainSkillID < 1 || input.PaymentTypeID < 1 {
+		return errors.New("all job reference IDs must be positive integers")
+	}
+	if strings.TrimSpace(input.Title) == "" {
+		return errors.New("title is required")
+	}
+	if input.PaymentAmount != nil && *input.PaymentAmount < 0 {
+		return errors.New("payment_amount cannot be negative")
+	}
+	for _, skillID := range input.RequiredSkillIDs {
+		if skillID < 1 {
+			return errors.New("required_skill_ids must contain positive integers")
+		}
+	}
+	return nil
+}
+
+func validateUpdateJobRequest(input model.UpdateJobRequest) error {
 	if input.HireManagerID < 1 || input.DurationID < 1 || input.ComplexityID < 1 ||
 		input.MainSkillID < 1 || input.PaymentTypeID < 1 {
 		return errors.New("all job reference IDs must be positive integers")
@@ -576,6 +597,32 @@ func validateAddJobRequest(input model.AddJobRequest) error {
 }
 
 func replaceJobSkills(ctx *gin.Context, tx *sql.Tx, jobID int64, input model.AddJobRequest) error {
+	if _, err := tx.ExecContext(ctx.Request.Context(), "DELETE FROM job_require_skill WHERE job_id = ?", jobID); err != nil {
+		return err
+	}
+
+	skillIDs := make([]int64, 0, len(input.RequiredSkillIDs)+1)
+	seen := make(map[int64]struct{}, len(input.RequiredSkillIDs)+1)
+	skillIDs = append(skillIDs, input.MainSkillID)
+	seen[input.MainSkillID] = struct{}{}
+	for _, skillID := range input.RequiredSkillIDs {
+		if _, exists := seen[skillID]; exists {
+			continue
+		}
+		seen[skillID] = struct{}{}
+		skillIDs = append(skillIDs, skillID)
+	}
+
+	for _, skillID := range skillIDs {
+		if _, err := tx.ExecContext(ctx.Request.Context(),
+			"INSERT INTO job_require_skill (job_id, skill_id) VALUES (?, ?)", jobID, skillID); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func replaceUpdateJobSkills(ctx *gin.Context, tx *sql.Tx, jobID int64, input model.UpdateJobRequest) error {
 	if _, err := tx.ExecContext(ctx.Request.Context(), "DELETE FROM job_require_skill WHERE job_id = ?", jobID); err != nil {
 		return err
 	}

@@ -125,6 +125,32 @@ const docTemplate = `{
                 }
             }
         },
+        "/companies": {
+            "get": {
+                "description": "Returns all companies and their locations.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "companies"
+                ],
+                "summary": "List companies",
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.ListCompanies"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail"
+                        }
+                    }
+                }
+            }
+        },
         "/health": {
             "get": {
                 "produces": [
@@ -230,6 +256,12 @@ const docTemplate = `{
                             "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail"
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail"
+                        }
+                    },
                     "403": {
                         "description": "Forbidden",
                         "schema": {
@@ -316,7 +348,7 @@ const docTemplate = `{
                         "in": "body",
                         "required": true,
                         "schema": {
-                            "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.AddJobRequest"
+                            "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.UpdateJobRequest"
                         }
                     }
                 ],
@@ -330,6 +362,12 @@ const docTemplate = `{
                     },
                     "400": {
                         "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
                         "schema": {
                             "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail"
                         }
@@ -389,6 +427,12 @@ const docTemplate = `{
                     },
                     "400": {
                         "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized",
                         "schema": {
                             "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail"
                         }
@@ -470,6 +514,12 @@ const docTemplate = `{
                             "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail"
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail"
+                        }
+                    },
                     "403": {
                         "description": "Forbidden",
                         "schema": {
@@ -486,6 +536,32 @@ const docTemplate = `{
                         "description": "Conflict",
                         "schema": {
                             "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.Fail"
+                        }
+                    }
+                }
+            }
+        },
+        "/skills": {
+            "get": {
+                "description": "Returns all available skills.",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "skills"
+                ],
+                "summary": "List skills",
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.SkillListRespond"
                         }
                     },
                     "500": {
@@ -869,7 +945,6 @@ const docTemplate = `{
             "required": [
                 "complexity_id",
                 "duration_id",
-                "hire_manager_id",
                 "main_skill_id",
                 "payment_type_id",
                 "title"
@@ -882,9 +957,6 @@ const docTemplate = `{
                     "type": "string"
                 },
                 "duration_id": {
-                    "type": "integer"
-                },
-                "hire_manager_id": {
                     "type": "integer"
                 },
                 "main_skill_id": {
@@ -921,6 +993,20 @@ const docTemplate = `{
                     "type": "number"
                 },
                 "payment_type_id": {
+                    "type": "integer"
+                }
+            }
+        },
+        "github_com_BUIHUUHAIDANG_freelance_market_internal_model.CompanyRespond": {
+            "type": "object",
+            "properties": {
+                "company_location": {
+                    "type": "string"
+                },
+                "company_name": {
+                    "type": "string"
+                },
+                "id": {
                     "type": "integer"
                 }
             }
@@ -1067,6 +1153,17 @@ const docTemplate = `{
                 }
             }
         },
+        "github_com_BUIHUUHAIDANG_freelance_market_internal_model.ListCompanies": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.CompanyRespond"
+                    }
+                }
+            }
+        },
         "github_com_BUIHUUHAIDANG_freelance_market_internal_model.OtherSkill": {
             "type": "object",
             "properties": {
@@ -1117,6 +1214,71 @@ const docTemplate = `{
             "type": "object",
             "properties": {
                 "token": {
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_BUIHUUHAIDANG_freelance_market_internal_model.SkillListRespond": {
+            "type": "object",
+            "properties": {
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/github_com_BUIHUUHAIDANG_freelance_market_internal_model.SkillRespond"
+                    }
+                }
+            }
+        },
+        "github_com_BUIHUUHAIDANG_freelance_market_internal_model.SkillRespond": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "skill_name": {
+                    "type": "string"
+                }
+            }
+        },
+        "github_com_BUIHUUHAIDANG_freelance_market_internal_model.UpdateJobRequest": {
+            "type": "object",
+            "required": [
+                "complexity_id",
+                "duration_id",
+                "id",
+                "main_skill_id",
+                "payment_type_id",
+                "title"
+            ],
+            "properties": {
+                "complexity_id": {
+                    "type": "integer"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "duration_id": {
+                    "type": "integer"
+                },
+                "id": {
+                    "type": "integer"
+                },
+                "main_skill_id": {
+                    "type": "integer"
+                },
+                "payment_amount": {
+                    "type": "number"
+                },
+                "payment_type_id": {
+                    "type": "integer"
+                },
+                "required_skill_ids": {
+                    "type": "array",
+                    "items": {
+                        "type": "integer"
+                    }
+                },
+                "title": {
                     "type": "string"
                 }
             }

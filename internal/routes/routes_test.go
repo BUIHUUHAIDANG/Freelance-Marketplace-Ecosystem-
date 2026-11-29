@@ -20,6 +20,8 @@ func TestSwaggerDocumentationRoutes(t *testing.T) {
 	}
 	for _, route := range []string{
 		"GET /health",
+		"GET /companies",
+		"GET /skills",
 		"POST /auth/login",
 		"POST /auth/register",
 		"GET /user/me",
@@ -61,6 +63,8 @@ func TestSwaggerDocumentationRoutes(t *testing.T) {
 		if path == "/swagger/doc.json" {
 			for _, expected := range []string{
 				"/health",
+				"/companies",
+				"/skills",
 				"/auth/login",
 				"/auth/register",
 				"/user/me",
@@ -75,7 +79,10 @@ func TestSwaggerDocumentationRoutes(t *testing.T) {
 				"JobListRespond",
 				"JobRespond",
 				"AddJobRequest",
+				"UpdateJobRequest",
 				"ApplyJobRequest",
+				"ListCompanies",
+				"SkillListRespond",
 				"UserAccountProfileRespond",
 			} {
 				if !strings.Contains(response.Body.String(), expected) {

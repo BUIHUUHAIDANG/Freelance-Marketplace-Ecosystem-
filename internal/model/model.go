@@ -70,14 +70,15 @@ type HirerProfileRespond struct {
 	CompanyName      string  `json:"company_name"`
 	CompanyLocation  *string `json:"company_location"`
 }
-//register as freelancer or hirer
+
+// register as freelancer or hirer
 type FreelancerRegisterInput struct {
 	Location *string `json:"location"`
 	Overview *string `json:"overview"`
 }
 type HirerRegisterInput struct {
-	Location *string `json:"location"`
-	CompanyID int64 `json:"company_id" binding:"required"`
+	Location  *string `json:"location"`
+	CompanyID int64   `json:"company_id" binding:"required"`
 }
 
 // job
@@ -109,7 +110,18 @@ type OtherSkill struct {
 }
 
 type AddJobRequest struct {
-	HireManagerID    int64    `json:"hire_manager_id" binding:"required"`
+	DurationID       int64    `json:"duration_id" binding:"required"`
+	ComplexityID     int64    `json:"complexity_id" binding:"required"`
+	Description      *string  `json:"description"`
+	MainSkillID      int64    `json:"main_skill_id" binding:"required"`
+	PaymentTypeID    int64    `json:"payment_type_id" binding:"required"`
+	PaymentAmount    *float64 `json:"payment_amount"`
+	Title            string   `json:"title" binding:"required"`
+	RequiredSkillIDs []int64  `json:"required_skill_ids"`
+}
+
+type UpdateJobRequest struct {
+	HireManagerID    int64    `json:"id" binding:"required"`
 	DurationID       int64    `json:"duration_id" binding:"required"`
 	ComplexityID     int64    `json:"complexity_id" binding:"required"`
 	Description      *string  `json:"description"`
@@ -127,9 +139,9 @@ type ApplyJobRequest struct {
 }
 
 type CompanyRespond struct {
-	CompanyID int64 `json:"id"`
+	CompanyID       int64  `json:"id"`
 	CompanyLocation string `json:"company_location"`
-	CompanyName string `json:"company_name"`
+	CompanyName     string `json:"company_name"`
 }
 
 type ListCompanies struct {
@@ -137,6 +149,10 @@ type ListCompanies struct {
 }
 
 type SkillRespond struct {
-	SkillId int64 `json:"id"`
+	SkillId   int64  `json:"id"`
 	SkillName string `json:"skill_name"`
+}
+
+type SkillListRespond struct {
+	Data []SkillRespond `json:"data"`
 }
