@@ -74,9 +74,13 @@ The database is organized into the following areas:
 
 Design diagrams:
 
-- [Conceptual diagram](./docs/conceptual_freelance_market2.0.drawio.png)
-- [Relational schema diagram](./docs/relational_schema_diagram2.0.drawio.png)
-- [System diagram](./docs/FreelanceMarket4.0.drawio.png)
+### Conceptual Data Model
+
+![Conceptual data model](./docs/conceptual_freelance_market5.0.drawio.png)
+
+### Relational Schema
+
+![Relational schema](./docs/relational_schema_diagram2.0.drawio.png)
 
 ## 6. Prerequisites
 
