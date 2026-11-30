@@ -1,0 +1,117 @@
+INSERT INTO freelancermarket.hire_manager (user_account_id,registration_date,location,company_id) VALUES
+	 (5,'2023-02-14','Da Lat, Vietnam',1),
+	 (23,'2022-05-09','Dubai, UAE',8),
+	 (25,'2024-01-18','Lagos, Nigeria',15),
+	 (27,'2023-07-22','Copenhagen, Denmark',22),
+	 (39,'2022-11-03','Mexico City, Mexico',29),
+	 (48,'2024-06-12','Portland, USA',6),
+	 (76,'2023-09-27','Osaka, Japan',13),
+	 (97,'2022-08-15','Riyadh, Saudi Arabia',20),
+	 (102,'2024-03-30','Manila, Philippines',27),
+	 (103,'2023-12-05','Phu Quoc, Vietnam',4);
+INSERT INTO freelancermarket.hire_manager (user_account_id,registration_date,location,company_id) VALUES
+	 (109,'2025-02-19','Cambridge, UK',11),
+	 (113,'2022-04-11','Kunming, China',18),
+	 (115,'2024-09-08','Denver, USA',25),
+	 (120,'2023-05-16','Hanoi, Vietnam',2),
+	 (143,'2022-10-24','Montreal, Canada',9),
+	 (150,'2024-11-29','Santiago, Chile',16),
+	 (153,'2023-03-07','Dublin, Ireland',23),
+	 (156,'2025-04-14','San Diego, USA',30),
+	 (159,'2022-06-20','Melbourne, Australia',7),
+	 (160,'2024-02-02','Seoul, South Korea',14);
+INSERT INTO freelancermarket.hire_manager (user_account_id,registration_date,location,company_id) VALUES
+	 (189,'2023-08-13','Amsterdam, Netherlands',21),
+	 (198,'2022-12-19','Johannesburg, South Africa',28),
+	 (204,'2024-07-25','Hoi An, Vietnam',5),
+	 (207,'2023-01-31','Chicago, USA',12),
+	 (208,'2025-05-09','Mumbai, India',19),
+	 (211,'2022-03-28','Buenos Aires, Argentina',26),
+	 (233,'2024-10-17','Ho Chi Minh City, Vietnam',3),
+	 (252,'2023-06-04','Lisbon, Portugal',10),
+	 (260,'2022-09-12','Bergen, Norway',17),
+	 (267,'2024-04-21','Istanbul, Turkey',24);
+INSERT INTO freelancermarket.hire_manager (user_account_id,registration_date,location,company_id) VALUES
+	 (275,'2023-11-08','Da Lat, Vietnam',1),
+	 (277,'2025-01-23','Dubai, UAE',8),
+	 (281,'2022-07-06','Lagos, Nigeria',15),
+	 (307,'2024-08-30','Copenhagen, Denmark',22),
+	 (311,'2023-04-18','Mexico City, Mexico',29),
+	 (316,'2022-02-25','Portland, USA',6),
+	 (320,'2024-12-12','Osaka, Japan',13),
+	 (323,'2023-10-02','Riyadh, Saudi Arabia',20),
+	 (326,'2022-05-30','Manila, Philippines',27),
+	 (330,'2025-03-11','Phu Quoc, Vietnam',4);
+INSERT INTO freelancermarket.hire_manager (user_account_id,registration_date,location,company_id) VALUES
+	 (333,'2023-02-09','Cambridge, UK',11),
+	 (341,'2024-05-15','Kunming, China',18),
+	 (348,'2022-11-21','Denver, USA',25),
+	 (350,'2023-07-14','Hanoi, Vietnam',2),
+	 (356,'2024-01-27','Montreal, Canada',9),
+	 (367,'2022-08-08','Santiago, Chile',16),
+	 (390,'2025-06-03','Dublin, Ireland',23),
+	 (391,'2023-09-19','San Diego, USA',30),
+	 (411,'2022-12-02','Melbourne, Australia',7),
+	 (413,'2024-03-06','Seoul, South Korea',14);
+INSERT INTO freelancermarket.hire_manager (user_account_id,registration_date,location,company_id) VALUES
+	 (414,'2023-05-28','Amsterdam, Netherlands',21),
+	 (421,'2022-04-17','Johannesburg, South Africa',28),
+	 (426,'2024-09-23','Hoi An, Vietnam',5),
+	 (428,'2023-01-12','Chicago, USA',12),
+	 (429,'2025-02-07','Mumbai, India',19),
+	 (437,'2022-10-14','Buenos Aires, Argentina',26),
+	 (456,'2024-06-26','Ho Chi Minh City, Vietnam',3),
+	 (460,'2023-08-01','Lisbon, Portugal',10),
+	 (462,'2022-06-09','Bergen, Norway',17),
+	 (464,'2024-11-05','Istanbul, Turkey',24);
+INSERT INTO freelancermarket.hire_manager (user_account_id,registration_date,location,company_id) VALUES
+	 (465,'2023-03-24','Da Lat, Vietnam',1),
+	 (485,'2022-09-30','Dubai, UAE',8),
+	 (490,'2024-02-13','Lagos, Nigeria',15),
+	 (496,'2023-12-18','Copenhagen, Denmark',22),
+	 (499,'2025-04-02','Mexico City, Mexico',29),
+	 (517,'2022-07-27','Portland, USA',6),
+	 (535,'2024-08-19','Osaka, Japan',13),
+	 (537,'2023-06-11','Riyadh, Saudi Arabia',20),
+	 (541,'2022-03-15','Manila, Philippines',27),
+	 (548,'2024-10-09','Phu Quoc, Vietnam',4);
+INSERT INTO freelancermarket.hire_manager (user_account_id,registration_date,location,company_id) VALUES
+	 (558,'2023-02-22','Cambridge, UK',11),
+	 (560,'2025-05-20','Kunming, China',18),
+	 (565,'2022-11-16','Denver, USA',25),
+	 (567,'2024-04-04','Hanoi, Vietnam',2),
+	 (576,'2023-09-07','Montreal, Canada',9),
+	 (584,'2022-01-29','Santiago, Chile',16),
+	 (593,'2024-12-20','Dublin, Ireland',23),
+	 (617,'2023-04-26','San Diego, USA',30),
+	 (630,'2022-08-23','Melbourne, Australia',7),
+	 (633,'2024-07-10','Seoul, South Korea',14);
+INSERT INTO freelancermarket.hire_manager (user_account_id,registration_date,location,company_id) VALUES
+	 (656,'2023-11-30','Amsterdam, Netherlands',21),
+	 (663,'2025-01-08','Johannesburg, South Africa',28),
+	 (680,'2022-05-04','Hoi An, Vietnam',5),
+	 (682,'2024-03-17','Chicago, USA',12),
+	 (700,'2023-07-03','Mumbai, India',19),
+	 (720,'2022-12-27','Buenos Aires, Argentina',26),
+	 (745,'2024-09-14','Ho Chi Minh City, Vietnam',3),
+	 (772,'2023-05-09','Lisbon, Portugal',10),
+	 (812,'2022-10-05','Bergen, Norway',17),
+	 (843,'2025-03-28','Istanbul, Turkey',24);
+INSERT INTO freelancermarket.hire_manager (user_account_id,registration_date,location,company_id) VALUES
+	 (862,'2023-01-16','Da Lat, Vietnam',1),
+	 (878,'2024-05-31','Dubai, UAE',8),
+	 (885,'2022-09-08','Lagos, Nigeria',15),
+	 (903,'2023-10-23','Copenhagen, Denmark',22),
+	 (911,'2024-01-09','Mexico City, Mexico',29),
+	 (930,'2022-04-26','Portland, USA',6),
+	 (938,'2025-06-17','Osaka, Japan',13),
+	 (962,'2023-08-25','Riyadh, Saudi Arabia',20),
+	 (987,'2024-10-30','Manila, Philippines',27),
+	 (998,'2022-07-13','Phu Quoc, Vietnam',4);
+INSERT INTO freelancermarket.hire_manager (user_account_id,registration_date,location,company_id) VALUES
+	 (1004,'2026-11-09','Ho Chi Minh City',31),
+	 (1005,'2026-11-09','Ha Noi',32),
+	 (1006,'2026-11-09','Da Nang',33),
+	 (1007,'2026-11-09','Can Tho',34),
+	 (1002,'2026-11-18','Ho Chi Minh City',4),
+	 (1014,'2026-11-18','HCM city',25);

@@ -1,0 +1,118 @@
+INSERT INTO freelancermarket.job (hire_manager_id,duration_id,complexity_id,description,main_skill_id,payment_type_id,payment_amount,title) VALUES
+	 (25,3,2,'We need clear, persuasive writing for our delivery app. Please include samples that show a distinct voice and attention to detail.',26,1,34.00,'Website copy for our delivery app'),
+	 (38,1,2,'We want real insight into how people use our language school. Deliverables are interview notes, themes and a prioritised list of fixes.',20,2,1880.00,'User interviews for our language school'),
+	 (40,1,2,'Our warehouse system needs a dependable backend. You will design endpoints, tune database queries and document everything for the next engineer.',6,2,1240.00,'Rewrite warehouse system backend in FastAPI'),
+	 (24,2,2,'We want short, eye-catching animations for our music label, delivered in the formats each social platform needs.',23,2,4850.00,'Animated intro for music label'),
+	 (35,1,1,'We are looking for a video producer to plan, shoot and edit content for our payments startup, with a simple shot list approved in advance.',24,2,640.00,'Customer story videos for payments startup'),
+	 (17,3,1,'Our ride-hailing service is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,2,130.00,'Source candidates for ride-hailing service'),
+	 (2,2,2,'We want an active, friendly community around our delivery app. Duties include daily moderation, content ideas and monthly insights.',33,2,3020.00,'Grow the community around our delivery app'),
+	 (6,3,3,'We want real insight into how people use our craft brewery. Deliverables are interview notes, themes and a prioritised list of fixes.',20,1,48.00,'Research plan for our craft brewery'),
+	 (34,1,2,'We need clean, realistic 3D work for our charity campaign. Please share finished renders and your typical turnaround time.',22,2,4410.00,'Interior renders for charity campaign'),
+	 (18,3,2,'We need clear, persuasive writing for our clinic network. Please include samples that show a distinct voice and attention to detail.',26,1,48.00,'Launch email series for clinic network');
+INSERT INTO freelancermarket.job (hire_manager_id,duration_id,complexity_id,description,main_skill_id,payment_type_id,payment_amount,title) VALUES
+	 (9,3,2,'We are planning growth for our craft brewery and need a transparent model with scenarios, assumptions and a one-page summary.',18,1,45.00,'Investor-ready projections for craft brewery'),
+	 (31,1,2,'We need clear, persuasive writing for our dental practice. Please include samples that show a distinct voice and attention to detail.',26,2,2930.00,'Launch email series for dental practice'),
+	 (1,3,2,'Our restaurant group needs documentation people actually read. You will interview our team, structure the content and write it plainly.',27,2,1610.00,'Help centre for our restaurant group'),
+	 (25,3,1,'Our fashion brand is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,1,10.00,'Source candidates for fashion brand'),
+	 (8,1,1,'We are looking for a video producer to plan, shoot and edit content for our budgeting app, with a simple shot list approved in advance.',24,2,300.00,'Customer story videos for budgeting app'),
+	 (21,4,1,'We need a performance marketer to plan, launch and optimise campaigns for our delivery app, with weekly updates on results.',32,1,9.00,'Reduce cost per lead for delivery app'),
+	 (35,3,2,'Our clinic network is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,2,3200.00,'Source candidates for clinic network'),
+	 (27,1,1,'Our charity campaign needs a dependable backend. You will design endpoints, tune database queries and document everything for the next engineer.',4,2,440.00,'Rewrite charity campaign backend in GraphQL'),
+	 (29,3,1,'Our warehouse system is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,1,12.00,'Source candidates for warehouse system'),
+	 (4,2,2,'We have a year of customer data from our sports club and want a simple, explainable model plus a clear summary of what drives results.',15,1,33.00,'Recommendation model for sports club');
+INSERT INTO freelancermarket.job (hire_manager_id,duration_id,complexity_id,description,main_skill_id,payment_type_id,payment_amount,title) VALUES
+	 (10,2,2,'We have a year of customer data from our language school and want a simple, explainable model plus a clear summary of what drives results.',15,2,2280.00,'Churn analysis for language school'),
+	 (30,3,1,'Our sports club needs a dependable backend. You will design endpoints, tune database queries and document everything for the next engineer.',5,1,18.00,'API for our sports club'),
+	 (2,2,2,'We are starting a show around our online course and need someone to handle recording tips, editing, show notes and publishing.',25,1,44.00,'Launch a show for our online course'),
+	 (8,2,1,'We are shipping the first version of our online shop and need a developer who can turn designs into a fast, polished app, with tests and clear handoff notes.',2,2,240.00,'Build a TypeScript app for our online shop'),
+	 (38,1,1,'We need a hands-on operator for our solar company shop, covering listings, orders, inventory updates and customer questions.',35,2,190.00,'Operations for our solar company shop'),
+	 (24,1,1,'We are looking for a video producer to plan, shoot and edit content for our online course, with a simple shot list approved in advance.',24,2,50.00,'Promo film for our online course'),
+	 (33,1,2,'Reports for our gym chain take too long to load. We need someone to profile queries, add the right indexes and explain what changed.',17,2,3860.00,'Fix slow queries in gym chain'),
+	 (32,1,2,'We need a performance marketer to plan, launch and optimise campaigns for our hotel booking site, with weekly updates on results.',32,2,1400.00,'Reduce cost per lead for hotel booking site'),
+	 (32,4,3,'Our gym chain team needs charts that make the numbers obvious at a glance. We will provide the raw exports and key questions.',16,1,90.00,'Monthly KPI report for gym chain'),
+	 (24,1,2,'Before launching our restaurant group publicly, we need an independent security review with prioritised findings and practical fixes.',14,2,3160.00,'Harden accounts and access for restaurant group');
+INSERT INTO freelancermarket.job (hire_manager_id,duration_id,complexity_id,description,main_skill_id,payment_type_id,payment_amount,title) VALUES
+	 (12,3,2,'Our solar company needs documentation people actually read. You will interview our team, structure the content and write it plainly.',27,1,24.00,'User guide for our solar company'),
+	 (25,2,2,'We are looking for a video producer to plan, shoot and edit content for our clinic network, with a simple shot list approved in advance.',24,1,50.00,'Promo film for our clinic network'),
+	 (6,3,2,'We need clear, persuasive writing for our craft brewery. Please include samples that show a distinct voice and attention to detail.',26,2,3140.00,'Launch email series for craft brewery'),
+	 (34,1,2,'Our delivery app is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,2,3310.00,'Recruit staff for our delivery app'),
+	 (5,4,2,'Our gym chain needs documentation people actually read. You will interview our team, structure the content and write it plainly.',27,1,22.00,'API docs for gym chain'),
+	 (10,3,1,'Our sports club is small and the books have fallen behind. We need someone careful to reconcile, categorise and report monthly.',37,1,15.00,'Clean up accounts for our sports club'),
+	 (5,4,3,'We need a performance marketer to plan, launch and optimise campaigns for our indie game, with weekly updates on results.',32,2,19290.00,'Launch campaigns for our indie game'),
+	 (23,2,1,'We want repeatable deployments for our charity campaign. Expect pipelines, monitoring and a short guide so our team can run it without you.',12,2,680.00,'Infrastructure as code for charity campaign'),
+	 (3,2,2,'We want real insight into how people use our coffee roastery. Deliverables are interview notes, themes and a prioritised list of fixes.',20,2,4500.00,'User interviews for our coffee roastery'),
+	 (39,3,1,'Our craft brewery needs documentation people actually read. You will interview our team, structure the content and write it plainly.',27,1,22.00,'API docs for craft brewery');
+INSERT INTO freelancermarket.job (hire_manager_id,duration_id,complexity_id,description,main_skill_id,payment_type_id,payment_amount,title) VALUES
+	 (33,1,2,'We want more organic visitors to our budgeting app. Please provide an audit, a prioritised plan and monthly reporting.',31,2,3610.00,'Rank higher: SEO for our budgeting app'),
+	 (32,2,2,'We want repeatable deployments for our online course. Expect pipelines, monitoring and a short guide so our team can run it without you.',9,1,44.00,'Containerise and deploy online course'),
+	 (33,3,2,'Our gym chain is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,2,4020.00,'Recruit staff for our gym chain'),
+	 (5,2,2,'Our budgeting app is small and the books have fallen behind. We need someone careful to reconcile, categorise and report monthly.',37,2,1810.00,'Clean up accounts for our budgeting app'),
+	 (9,1,2,'We want short, eye-catching animations for our online course, delivered in the formats each social platform needs.',23,2,2790.00,'Motion graphics for our online course'),
+	 (23,4,2,'Our travel marketplace is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,1,38.00,'Hiring pipeline for our travel marketplace'),
+	 (3,1,1,'Reports for our fashion brand take too long to load. We need someone to profile queries, add the right indexes and explain what changed.',17,2,530.00,'Design a reporting schema for fashion brand'),
+	 (21,4,2,'Our warehouse system is small and the books have fallen behind. We need someone careful to reconcile, categorise and report monthly.',37,1,47.00,'Bookkeeping and monthly close for warehouse system'),
+	 (1,4,1,'We want more organic visitors to our clinic network. Please provide an audit, a prioritised plan and monthly reporting.',31,1,25.00,'Content plan to grow clinic network traffic'),
+	 (8,3,2,'We want an active, friendly community around our clinic network. Duties include daily moderation, content ideas and monthly insights.',33,1,41.00,'Grow the community around our clinic network');
+INSERT INTO freelancermarket.job (hire_manager_id,duration_id,complexity_id,description,main_skill_id,payment_type_id,payment_amount,title) VALUES
+	 (10,2,2,'Our travel marketplace is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,1,38.00,'Source candidates for travel marketplace'),
+	 (3,4,3,'We are shipping the first version of our online course and need a developer who can turn designs into a fast, polished app, with tests and clear handoff notes.',2,2,8960.00,'Ship the first version of our online course in TypeScript'),
+	 (23,4,2,'Our clinic network is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,1,36.00,'Recruit staff for our clinic network'),
+	 (1,1,2,'Our craft brewery needs a dependable backend. You will design endpoints, tune database queries and document everything for the next engineer.',5,2,2190.00,'API for our craft brewery'),
+	 (40,3,3,'We want repeatable deployments for our clinic network. Expect pipelines, monitoring and a short guide so our team can run it without you.',12,1,88.00,'Infrastructure as code for clinic network'),
+	 (22,2,2,'We want short, eye-catching animations for our budgeting app, delivered in the formats each social platform needs.',23,1,48.00,'Motion graphics for our budgeting app'),
+	 (36,2,1,'Our hotel booking site is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,2,720.00,'Source candidates for hotel booking site'),
+	 (8,2,2,'We want short, eye-catching animations for our hotel booking site, delivered in the formats each social platform needs.',23,1,31.00,'Motion graphics for our hotel booking site'),
+	 (11,4,2,'We are shipping the first version of our coffee roastery and need a developer who can turn designs into a fast, polished app, with tests and clear handoff notes.',2,1,26.00,'TypeScript developer for our coffee roastery'),
+	 (21,4,1,'We are repositioning our music label and need a clear story, voice and visual direction that we can apply across channels.',21,1,25.00,'Brand strategy for our music label');
+INSERT INTO freelancermarket.job (hire_manager_id,duration_id,complexity_id,description,main_skill_id,payment_type_id,payment_amount,title) VALUES
+	 (19,2,2,'We want short, eye-catching animations for our wedding planner, delivered in the formats each social platform needs.',23,2,4530.00,'Social video loops for wedding planner'),
+	 (37,3,2,'We want repeatable deployments for our wedding planner. Expect pipelines, monitoring and a short guide so our team can run it without you.',9,1,43.00,'Infrastructure as code for wedding planner'),
+	 (27,3,3,'We have a year of customer data from our online shop and want a simple, explainable model plus a clear summary of what drives results.',15,2,19620.00,'Churn analysis for online shop'),
+	 (23,3,1,'Reports for our craft brewery take too long to load. We need someone to profile queries, add the right indexes and explain what changed.',17,1,8.00,'Fix slow queries in craft brewery'),
+	 (23,1,2,'Our restaurant group needs documentation people actually read. You will interview our team, structure the content and write it plainly.',27,2,2010.00,'Help centre for our restaurant group'),
+	 (31,2,1,'We are applying for funding for our wedding planner and need a strong, well-organised proposal that meets the funder''s requirements.',28,2,530.00,'Impact report for our wedding planner'),
+	 (34,3,1,'Our payments startup needs a dependable backend. You will design endpoints, tune database queries and document everything for the next engineer.',4,1,16.00,'Add new endpoints to payments startup service'),
+	 (20,2,2,'We are starting a show around our payments startup and need someone to handle recording tips, editing, show notes and publishing.',25,2,1480.00,'Produce our payments startup podcast'),
+	 (38,3,2,'Our coffee roastery is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,2,2680.00,'Hiring pipeline for our coffee roastery'),
+	 (7,2,2,'We are planning growth for our hotel booking site and need a transparent model with scenarios, assumptions and a one-page summary.',18,2,3020.00,'Budget and cash-flow forecast for hotel booking site');
+INSERT INTO freelancermarket.job (hire_manager_id,duration_id,complexity_id,description,main_skill_id,payment_type_id,payment_amount,title) VALUES
+	 (1,2,2,'Our dental practice is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,2,2090.00,'Recruit staff for our dental practice'),
+	 (9,2,2,'We need a performance marketer to plan, launch and optimise campaigns for our wedding planner, with weekly updates on results.',32,2,4400.00,'Run paid ads for our wedding planner'),
+	 (5,1,2,'We need clean, realistic 3D work for our warehouse system. Please share finished renders and your typical turnaround time.',22,2,3850.00,'Product models for warehouse system'),
+	 (35,1,2,'Our clinic network needs documentation people actually read. You will interview our team, structure the content and write it plainly.',27,2,3470.00,'User guide for our clinic network'),
+	 (4,1,2,'Reports for our clinic network take too long to load. We need someone to profile queries, add the right indexes and explain what changed.',17,2,660.00,'Database tuning for clinic network'),
+	 (39,2,2,'Our hotel booking site is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,2,1470.00,'Source candidates for hotel booking site'),
+	 (33,1,1,'Our music label needs a dependable backend. You will design endpoints, tune database queries and document everything for the next engineer.',4,2,630.00,'Rewrite music label backend in GraphQL'),
+	 (23,4,1,'We have a year of customer data from our wedding planner and want a simple, explainable model plus a clear summary of what drives results.',15,1,18.00,'Predict demand for our wedding planner'),
+	 (18,2,2,'We need clean, realistic 3D work for our dental practice. Please share finished renders and your typical turnaround time.',22,2,2620.00,'Interior renders for dental practice'),
+	 (4,1,2,'Our fashion brand is small and the books have fallen behind. We need someone careful to reconcile, categorise and report monthly.',37,2,2780.00,'Tax-ready records for fashion brand');
+INSERT INTO freelancermarket.job (hire_manager_id,duration_id,complexity_id,description,main_skill_id,payment_type_id,payment_amount,title) VALUES
+	 (9,1,2,'We want an active, friendly community around our online course. Duties include daily moderation, content ideas and monthly insights.',33,2,NULL,'Moderate and engage fans of online course'),
+	 (28,2,2,'Our restaurant group team needs charts that make the numbers obvious at a glance. We will provide the raw exports and key questions.',16,2,2500.00,'Monthly KPI report for restaurant group'),
+	 (26,2,3,'We need a performance marketer to plan, launch and optimise campaigns for our travel marketplace, with weekly updates on results.',32,1,127.00,'Reduce cost per lead for travel marketplace'),
+	 (2,3,1,'We want real insight into how people use our warehouse system. Deliverables are interview notes, themes and a prioritised list of fixes.',20,1,18.00,'Usability test of warehouse system'),
+	 (3,1,2,'We want real insight into how people use our wedding planner. Deliverables are interview notes, themes and a prioritised list of fixes.',20,2,4110.00,'Usability test of wedding planner'),
+	 (32,2,2,'We need a hands-on operator for our dental practice shop, covering listings, orders, inventory updates and customer questions.',35,2,690.00,'Manage our online store: dental practice'),
+	 (35,2,1,'Our warehouse system is small and the books have fallen behind. We need someone careful to reconcile, categorise and report monthly.',37,2,650.00,'Bookkeeping and monthly close for warehouse system'),
+	 (35,2,3,'Our solar company team needs charts that make the numbers obvious at a glance. We will provide the raw exports and key questions.',16,2,14880.00,'Visual story from solar company data'),
+	 (31,2,2,'We want more organic visitors to our indie game. Please provide an audit, a prioritised plan and monthly reporting.',31,1,55.00,'Technical SEO audit for indie game'),
+	 (10,3,2,'We need a performance marketer to plan, launch and optimise campaigns for our delivery app, with weekly updates on results.',32,2,4790.00,'Launch campaigns for our delivery app');
+INSERT INTO freelancermarket.job (hire_manager_id,duration_id,complexity_id,description,main_skill_id,payment_type_id,payment_amount,title) VALUES
+	 (19,2,2,'We are launching our delivery app and need someone to find, brief and manage creators, then report on reach and sales.',34,2,600.00,'Find creators for our delivery app'),
+	 (34,4,2,'We want real insight into how people use our budgeting app. Deliverables are interview notes, themes and a prioritised list of fixes.',20,1,37.00,'Usability test of budgeting app'),
+	 (19,1,1,'We are launching our delivery app and need someone to find, brief and manage creators, then report on reach and sales.',34,2,260.00,'Ambassador programme for delivery app'),
+	 (8,2,1,'We are launching our online course and need someone to find, brief and manage creators, then report on reach and sales.',34,1,22.00,'Influencer campaign for online course'),
+	 (6,2,1,'We are repositioning our hotel booking site and need a clear story, voice and visual direction that we can apply across channels.',21,1,13.00,'Naming and positioning for hotel booking site'),
+	 (27,3,2,'We want customers of our warehouse system to stay and succeed. You will own onboarding, answer questions and flag product issues.',40,2,3780.00,'Onboarding programme for warehouse system'),
+	 (14,2,2,'Our fashion brand is growing and we need help finding and screening candidates, scheduling interviews and keeping applicants informed.',39,2,4750.00,'Recruit staff for our fashion brand'),
+	 (24,3,1,'We want an active, friendly community around our warehouse system. Duties include daily moderation, content ideas and monthly insights.',33,1,11.00,'Grow the community around our warehouse system'),
+	 (23,3,3,'We are planning growth for our solar company and need a transparent model with scenarios, assumptions and a one-page summary.',38,1,70.00,'Investor-ready projections for solar company'),
+	 (10,3,1,'We are shipping the first version of our ride-hailing service and need a developer who can turn designs into a fast, polished app, with tests and clear handoff notes.',3,1,13.00,'Ship the first version of our ride-hailing service in React Native');
+INSERT INTO freelancermarket.job (hire_manager_id,duration_id,complexity_id,description,main_skill_id,payment_type_id,payment_amount,title) VALUES
+	 (1,2,3,'Mô tả chi tiết công việc phát triển hệ thống backend',5,1,1000.00,'Senior Go Developer'),
+	 (1,2,3,'Mô tả chi tiết công việc phát triển hệ thống backend',5,1,1500.00,'Go Developer'),
+	 (101,5,4,'Build a responsive demo website.',41,3,500.00,'DEMO - Website frontend 01'),
+	 (102,5,4,'Implement a responsive landing page.',41,3,600.00,'DEMO - Website frontend 02'),
+	 (103,5,4,'Create reusable frontend components.',41,3,700.00,'DEMO - Website frontend 03'),
+	 (104,5,4,'Improve a demo web application UI.',41,3,800.00,'DEMO - Website frontend 04'),
+	 (102,3,2,'string',3,1,50.00,'backend');
